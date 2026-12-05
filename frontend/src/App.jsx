@@ -13,7 +13,7 @@ function App() {
  
   const [inventory, setInventory] = useState([])
   
-  function addToInventory(movie) {
+  async function addToInventory(movie) {
     let alreadyAdded = false
 
     for (let item of inventory) {
@@ -22,21 +22,41 @@ function App() {
         }
     }
 
-    if (alreadyAdded === false) {
-        setInventory([...inventory, movie])
-    }
+      if (alreadyAdded === false) {
+          if (movie.director) {
+              try {
+                  const response = await fetch('/api/movies/add', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                          title: movie.title,
+                          director: movie.director,
+                      }),
+                  })
+
+                  if (!response.ok) {
+                      alert('GeekVault could not save this movie.')
+                      return
+                  }
+
+                  const savedMovie = await response.json()
+                  setInventory(current => [...current, { ...movie, databaseId: savedMovie.id }])
+              } catch {
+                  alert('GeekVault could not reach the movie API.')
+              }
+          }
+          else {
+              setInventory(current => [...current, movie])
+          }
+      }
   }
-
-
   function deleteFromInventory(movie) {
     const updatedInventory = inventory.filter((item) => item !== movie)
-
     setInventory(updatedInventory)
 }
   return (
     <div id="bodyContainer">
       <Navbar />
-
       <main className="mainContent">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -46,11 +66,8 @@ function App() {
           <Route path="/about" element={<About />} />
         </Routes>
       </main>
-
       <Footer />
     </div>
-
   )
 }
-
 export default App
