@@ -65,14 +65,16 @@ function App() {
 
             data = {
                 title: item.title,
-                director: item.director
+                director: item.director,
+                image: item.image
             }
         } else {
             url = '/api/comics/add'
 
             data = {
                 title: item.title,
-                publisher: item.publisher
+                publisher: item.publisher,
+                image: item.image
             }
         }
 
@@ -90,6 +92,8 @@ function App() {
         }
 
         const savedItem = await response.json()
+        console.log(item)
+        console.log(savedItem)
 
         item.databaseId = savedItem.id
 
@@ -102,13 +106,7 @@ function App() {
         setInventory([...inventory, item])
     }
 
-    async function deleteFromInventory(id) {
-        const item = inventory.find(item => item.id === id)
-
-        if (!item) {
-            return
-        }
-
+    async function deleteFromInventory(item) {
         let url
 
         if (item.director) {
@@ -126,7 +124,7 @@ function App() {
             return
         }
 
-        setInventory(inventory.filter(item => item.id !== id))
+        setInventory(inventory.filter(savedItem => savedItem.id !== item.id))
     }
 
     return (
