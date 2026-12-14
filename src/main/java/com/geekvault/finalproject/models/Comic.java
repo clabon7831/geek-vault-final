@@ -14,8 +14,8 @@ public class Comic {
     private String title;
     private String publisher;
 
-    public Comic() {
-    }
+
+    public Comic() { }
 
     public Integer getId() {
         return id;
@@ -36,5 +36,7 @@ public class Comic {
     public void setPublisher(String publisher) {
         this.publisher = publisher;
     }
+
+    public void setImage(String image) {this.image = image;}
 }
 
