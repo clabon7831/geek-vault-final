@@ -26,20 +26,20 @@ public class ComicController {
     }
     @PutMapping("/update/{comicId}")
     public ResponseEntity<Comic> updateComic(@PathVariable int comicId, @RequestBody Comic comicData) {
-        Comic comic = ComicRepository.findById(comicId).orElse(null);
+        Comic comic = comicRepository.findById(comicId).orElse(null);
 
         if (comic == null) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
         comic.setTitle(comicData.getTitle());
-        comic.setDirector(comicData.getDirector());
+        comic.setPublisher(comicData.getPublisher());
 
         Comic updatedComic = comicRepository.save(comic);
         return new ResponseEntity<>(updatedComic, HttpStatus.OK);
     }
     @DeleteMapping("/delete/{comicId}")
     public ResponseEntity<Void> deleteComic(@PathVariable int comicId) {
-        Comic comic = ComicRepository.findById(comicId).orElse(null);
+        Comic comic = comicRepository.findById(comicId).orElse(null);
 
         if (comic == null) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
