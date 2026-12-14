@@ -13,99 +13,138 @@ function App() {
     const [inventory, setInventory] = useState([])
 
     useEffect(() => {
-        async function getMovies() {
+        async function getInventory() {
             try {
-                const response = await fetch('/api/movies')
+                const movieResponse = await fetch('/api/movies')
+                const comicResponse = await fetch('/api/comics')
 
-                if (response.ok === false) {
-                    alert('Could not load saved movies.')
+                if (!movieResponse.ok || !comicResponse.ok) {
+                    alert('Could not load inventory.')
                     return
                 }
 
-                const movies = await response.json()
+                const movies = await movieResponse.json()
+                const comics = await comicResponse.json()
 
                 for (let movie of movies) {
                     movie.databaseId = movie.id
                     movie.id = 'saved-movie-' + movie.id
                 }
 
-                setInventory(movies)
+                for (let comic of comics) {
+                    comic.databaseId = comic.id
+                    comic.id = 'saved-comic-' + comic.id
+                }
+
+                setInventory([...movies, ...comics])
             } catch {
-                alert('Could not reach the movie API.')
+                alert('Could not load saved inventory.')
             }
         }
 
-        getMovies()
+        getInventory()
     }, [])
 
-    async function addToInventory(movie) {
-        let alreadyAdded = false
+    async function addToInventory(item) {
+        const exists = inventory.find(savedItem =>
+            savedItem.title === item.title &&
+            savedItem.director === item.director &&
+            savedItem.publisher === item.publisher
+        )
 
-        for (let item of inventory) {
-            if (item.id === movie.id) {
-                alreadyAdded = true
+        if (exists) {
+            alert('Already in inventory.')
+            return
+        }
+
+        let url
+        let data
+
+        if (item.director) {
+            url = '/api/movies/add'
+
+            data = {
+                title: item.title,
+                director: item.director,
+                image: item.image
+            }
+        } else {
+            url = '/api/comics/add'
+
+            data = {
+                title: item.title,
+                publisher: item.publisher,
+                image: item.image
             }
         }
 
-        if (alreadyAdded === false) {
-            if (movie.director) {
-                try {
-                    const response = await fetch('/api/movies/add', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            title: movie.title,
-                            director: movie.director,
-                        }),
-                    })
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
 
-                    if (!response.ok) {
-                        alert('GeekVault could not save this movie.')
-                        return
-                    }
-
-                    const savedMovie = await response.json()
-                    setInventory(current => [...current, { ...movie, databaseId: savedMovie.id }])
-                } catch {
-                    alert('GeekVault could not reach the movie API.')
-                }
-            } else {
-                setInventory(current => [...current, movie])
-            }
+        if (response.ok === false) {
+            alert('Could not save item.')
+            return
         }
+
+        const savedItem = await response.json()
+        console.log(item)
+        console.log(savedItem)
+
+        item.databaseId = savedItem.id
+
+        if (item.director) {
+            item.id = 'saved-movie-' + savedItem.id
+        } else {
+            item.id = 'saved-comic-' + savedItem.id
+        }
+
+        setInventory([...inventory, item])
     }
 
-    async function deleteFromInventory(movie) {
-        if (movie.databaseId != null) {
-            try {
-                const response = await fetch('/api/movies/delete/' + movie.databaseId, {
-                    method: 'DELETE',
-                })
+    async function deleteFromInventory(item) {
+        let url
 
-                if (response.ok === false) {
-                    alert('GeekVault could not delete this movie.')
-                    return
-                }
-            } catch {
-                alert('GeekVault could not reach the movie API.')
-                return
-            }
+        if (item.director) {
+            url = '/api/movies/delete/' + item.databaseId
+        } else {
+            url = '/api/comics/delete/' + item.databaseId
         }
 
-        setInventory((currentInventory) => {
-            const updatedInventory = currentInventory.filter((item) => item !== movie)
-            return updatedInventory
+        const response = await fetch(url, {
+            method: 'DELETE'
         })
+
+        if (response.ok === false) {
+            alert('Could not delete item.')
+            return
+        }
+
+        setInventory(inventory.filter(savedItem => savedItem.id !== item.id))
     }
 
     return (
         <div id="bodyContainer">
             <Navbar />
-            <main className="mainContent">
+
+            <div className="mainContent">
                 <Routes>
                     <Route path="/" element={<Home />} />
-                    <Route path="/movies" element={<Movies addToInventory={addToInventory} />} />
-                    <Route path="/comics" element={<Comics addToInventory={addToInventory} />} />
+
+                    <Route
+                        path="/movies"
+                        element={<Movies addToInventory={addToInventory} />}
+                    />
+
+                    <Route
+                        path="/comics"
+                        element={<Comics addToInventory={addToInventory} />}
+                    />
+
                     <Route
                         path="/inventory"
                         element={
@@ -115,9 +154,11 @@ function App() {
                             />
                         }
                     />
+
                     <Route path="/about" element={<About />} />
                 </Routes>
-            </main>
+            </div>
+
             <Footer />
         </div>
     )

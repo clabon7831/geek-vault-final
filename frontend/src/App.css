@@ -79,9 +79,9 @@
 .moviegrid,
 .comicgrid {
   display: grid;
-  grid-template-columns: repeat(5, 250px);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
-  justify-content: space-evenly;
+  justify-items: center;
 }
 
 .moviegrid h2 {
@@ -264,4 +264,23 @@ display: block;
 
 .about {
     font-family: "Goldman", sans-serif;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+@media (max-width: 1000px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar-links {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
