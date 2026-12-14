@@ -13,6 +13,7 @@ public class Movie {
     private Integer id;
     private String title;
     private String director;
+    private String image;
 
     public Movie() { }
 
@@ -34,5 +35,6 @@ public class Movie {
 
     public void setDirector(String director) {this.director = director;}
 
+    public String getImage() { return image;}
     public void setImage(String image) {this.image = image;}
 }
