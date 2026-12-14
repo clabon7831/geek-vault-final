@@ -128,37 +128,39 @@ function App() {
     }
 
     return (
-        <>
+        <div id="bodyContainer">
             <Navbar />
 
-            <Routes>
-                <Route path="/" element={<Home />} />
+            <div className="mainContent">
+                <Routes>
+                    <Route path="/" element={<Home />} />
 
-                <Route
-                    path="/movies"
-                    element={<Movies addToInventory={addToInventory} />}
-                />
+                    <Route
+                        path="/movies"
+                        element={<Movies addToInventory={addToInventory} />}
+                    />
 
-                <Route
-                    path="/comics"
-                    element={<Comics addToInventory={addToInventory} />}
-                />
+                    <Route
+                        path="/comics"
+                        element={<Comics addToInventory={addToInventory} />}
+                    />
 
-                <Route
-                    path="/inventory"
-                    element={
-                        <Inventory
-                            inventory={inventory}
-                            deleteFromInventory={deleteFromInventory}
-                        />
-                    }
-                />
+                    <Route
+                        path="/inventory"
+                        element={
+                            <Inventory
+                                inventory={inventory}
+                                deleteFromInventory={deleteFromInventory}
+                            />
+                        }
+                    />
 
-                <Route path="/about" element={<About />} />
-            </Routes>
+                    <Route path="/about" element={<About />} />
+                </Routes>
+            </div>
 
             <Footer />
-        </>
+        </div>
     )
 }
 
