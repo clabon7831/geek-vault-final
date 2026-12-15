@@ -302,3 +302,21 @@ button:active {
     background-color: transparent;
     color: white;
 }
+
+.searchForm {
+    font-family: "Goldman", sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.searchForm input,
+.searchForm select {
+    font-family: "Goldman", sans-serif;
+    background-color: #1b1b20;
+    color: white;
+    border: 1px solid #ffae00;
+    border-radius: 5px;
+    padding: 8px;
+}

@@ -9,6 +9,11 @@ function Inventory({ inventory, deleteFromInventory, updateRating }) {
     const [search, setSearch] = useState("")
     const [category, setCategory] = useState("all")
 
+    function searchInventory(title, type) {
+        setSearch(title)
+        setCategory(type)
+    }
+
     function filterInventory(item) {
 
         const title = item.title.toLowerCase()

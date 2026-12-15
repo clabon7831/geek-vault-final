@@ -11,6 +11,7 @@ import About from './pages/About'
 
 function App() {
     const [inventory, setInventory] = useState([])
+    const [error, setError] = useState("")
 
     useEffect(() => {
         async function getInventory() {
@@ -19,7 +20,7 @@ function App() {
                 const comicResponse = await fetch('/api/comics')
 
                 if (!movieResponse.ok || !comicResponse.ok) {
-                    alert('Could not load inventory.')
+                    setError('Could not load inventory.')
                     return
                 }
 
@@ -38,7 +39,7 @@ function App() {
 
                 setInventory([...movies, ...comics])
             } catch {
-                alert('Could not load saved inventory.')
+                setError('Could not load saved inventory.')
             }
         }
 
@@ -53,7 +54,11 @@ function App() {
         )
 
         if (exists) {
-            alert('Already in inventory.')
+            setError('Already in inventory.')
+
+            setTimeout(function() {
+                setError("")
+            }, 3000)
             return
         }
 
@@ -88,13 +93,11 @@ function App() {
         })
 
         if (response.ok === false) {
-            alert('Could not save item.')
+            setError('Could not save item.')
             return
         }
 
         const savedItem = await response.json()
-        console.log(item)
-        console.log(savedItem)
 
         item.databaseId = savedItem.id
 
@@ -108,6 +111,7 @@ function App() {
     }
 
     async function updateRating(item, rating) {
+        setError("")
         let url
 
         if (item.director) {
@@ -130,6 +134,7 @@ function App() {
     }
 
     async function deleteFromInventory(item) {
+        setError("")
         let url
 
         if (item.director) {
@@ -143,7 +148,7 @@ function App() {
         })
 
         if (response.ok === false) {
-            alert('Could not delete item.')
+            setError('Could not delete item.')
             return
         }
 
@@ -155,6 +160,7 @@ function App() {
             <Navbar />
 
             <div className="mainContent">
+                {error && <p role="alert">{error}</p>}
                 <Routes>
                     <Route path="/" element={<Home />} />
 

@@ -33,7 +33,7 @@ function SearchForm({ searchInventory }) {
     }
 
     return (
-        <form onSubmit={handleSearch}>
+        <form className="searchForm" onSubmit={handleSearch}>
 
             <label htmlFor="search">Search by Title</label>
             <input
