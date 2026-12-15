@@ -5,12 +5,13 @@ function Rating({ item, updateRating }) {
     const [rating, setRating] = useState(item.rating)
 
     const stars = [1, 2, 3, 4, 5]
+
     async function handleRating(star) {
         await updateRating(item, star)
         setRating(star)
     }
 
-    const starButtons = stars.map((star) => {
+    const starButtons = stars.map(function(star) {
 
         let starSymbol = "☆"
 
@@ -18,11 +19,15 @@ function Rating({ item, updateRating }) {
             starSymbol = "★"
         }
 
+        function selectStar() {
+            handleRating(star)
+        }
+
         return (
             <button
                 key={star}
                 type="button"
-                onClick={()=> handleRating(star)}
+                onClick={selectStar}
             >
                 {starSymbol}
             </button>
