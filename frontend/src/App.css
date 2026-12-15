@@ -195,6 +195,7 @@ display: block;
     border-bottom: 1px solid #3a3a40;
     padding-bottom: 12px;
     text-wrap: balance;
+    margin-bottom: 5px;
 }
 
 .inventoryItem {
@@ -206,6 +207,10 @@ display: block;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+}
+
+.inventoryItem p {
+    margin: 5px 0;
 }
 
 .movieInventoryImage,
@@ -283,4 +288,17 @@ button:active {
         flex-wrap: wrap;
         justify-content: center;
     }
+}
+
+.rating button {
+    display: inline-block;
+    border: none;
+    padding: 2px;
+    color: #ffae00;
+    font-size: 28px;
+}
+
+.rating button:hover {
+    background-color: transparent;
+    color: white;
 }

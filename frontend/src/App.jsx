@@ -66,6 +66,7 @@ function App() {
             data = {
                 title: item.title,
                 director: item.director,
+                genre: item.genre,
                 image: item.image
             }
         } else {
@@ -104,6 +105,28 @@ function App() {
         }
 
         setInventory([...inventory, item])
+    }
+
+    async function updateRating(item, rating) {
+        let url
+
+        if (item.director) {
+            url = '/api/movies/rating/' + item.databaseId
+        } else {
+            url = '/api/comics/rating/' + item.databaseId
+        }
+
+        const response = await fetch(url, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(rating)
+        })
+
+        if (response.ok) {
+            item.rating = rating
+        }
     }
 
     async function deleteFromInventory(item) {
@@ -151,6 +174,7 @@ function App() {
                             <Inventory
                                 inventory={inventory}
                                 deleteFromInventory={deleteFromInventory}
+                                updateRating={updateRating}
                             />
                         }
                     />

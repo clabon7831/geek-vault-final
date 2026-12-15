@@ -1,7 +1,8 @@
 import Card from "../components/Card"
 import Button from "../components/Button"
+import Rating from "../components/Rating"
 
-function Inventory({ inventory, deleteFromInventory }) {
+function Inventory({ inventory, deleteFromInventory, updateRating }) {
 
     const movies = inventory.filter((item) => item.director)
     const comics = inventory.filter((item) => item.publisher)
@@ -17,7 +18,9 @@ function Inventory({ inventory, deleteFromInventory }) {
                 />
 
                 <h2>{movie.title}</h2>
+                <p>{movie.genre}</p>
 
+                <Rating item={movie} updateRating={updateRating} />
                 <Button onClick={() => deleteFromInventory(movie)}>
                     Delete
                 </Button>
@@ -35,7 +38,9 @@ function Inventory({ inventory, deleteFromInventory }) {
                 />
 
                 <h2>{comic.title}</h2>
+                <p>{comic.publisher}</p>
 
+                <Rating item={comic} updateRating={updateRating} />
                 <Button onClick={() => deleteFromInventory(comic)}>
                     Delete
                 </Button>

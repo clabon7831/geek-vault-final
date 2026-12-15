@@ -13,7 +13,9 @@ public class Movie {
     private Integer id;
     private String title;
     private String director;
+    private String genre;
     private String image;
+    private Integer rating;
 
     public Movie() { }
 
@@ -35,6 +37,12 @@ public class Movie {
 
     public void setDirector(String director) {this.director = director;}
 
+    public String getGenre() { return genre; }
+    public void setGenre(String genre) { this.genre = genre; }
+
     public String getImage() { return image;}
     public void setImage(String image) {this.image = image;}
+
+    public Integer getRating() {return rating;}
+    public void setRating(Integer rating) { this.rating = rating; }
 }

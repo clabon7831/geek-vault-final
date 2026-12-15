@@ -37,6 +37,26 @@ public class ComicController {
         Comic updatedComic = comicRepository.save(comic);
         return new ResponseEntity<>(updatedComic, HttpStatus.OK);
     }
+    @PutMapping("/rating/{comicId}")
+    public ResponseEntity<Comic> updateRating(@PathVariable int comicId,
+                                              @RequestBody Integer rating) {
+
+        Comic comic = comicRepository.findById(comicId).orElse(null);
+
+        if (comic == null) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        if (rating < 1 || rating > 5) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+
+        comic.setRating(rating);
+
+        Comic updatedComic = comicRepository.save(comic);
+
+        return new ResponseEntity<>(updatedComic, HttpStatus.OK);
+    }
     @DeleteMapping("/delete/{comicId}")
     public ResponseEntity<Void> deleteComic(@PathVariable int comicId) {
         Comic comic = comicRepository.findById(comicId).orElse(null);
