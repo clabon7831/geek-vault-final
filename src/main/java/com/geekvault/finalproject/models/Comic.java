@@ -14,6 +14,7 @@ public class Comic {
     private String title;
     private String publisher;
     private String image;
+    private Integer rating;
 
     public Comic() { }
 
@@ -39,5 +40,8 @@ public class Comic {
 
     public String getImage() { return image;}
     public void setImage(String image) {this.image = image;}
+
+    public Integer getRating() {return rating;}
+    public void setRating(Integer rating) { this.rating = rating; }
 }
 

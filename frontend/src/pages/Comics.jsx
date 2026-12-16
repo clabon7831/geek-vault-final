@@ -3,7 +3,7 @@ import ComicCard from "../components/ComicCard"
 
 function Comics({ addToInventory}) {
     const comicsJSX = mockComics.map((comic) => {
-        return <ComicCard comic={comic} addToInventory={addToInventory}/>})
+        return <ComicCard key={comic.id} comic={comic} addToInventory={addToInventory}/>})
 
     return (
     <div className="comicspage">

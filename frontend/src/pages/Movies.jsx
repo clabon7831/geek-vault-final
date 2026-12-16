@@ -3,7 +3,7 @@ import MovieCard from '../components/MovieCard'
 
 function Movies({ addToInventory}) {
     const moviesJSX = mockMovies.map((movie) => {
-        return <MovieCard movie={movie} addToInventory={addToInventory}/>}
+        return <MovieCard key={movie.id} movie={movie} addToInventory={addToInventory}/>}
     )
 
     return (
